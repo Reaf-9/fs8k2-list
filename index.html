@@ -95,7 +95,7 @@
 
   .empty{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:26px 0}
 
-  #add-fab{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;
+  #add-fab{white-space:nowrap;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;
     font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.03em;
     padding:13px 26px;border-radius:99px;border:none;cursor:pointer;color:#fff;
     background:linear-gradient(135deg,var(--leaf),#4A7343);box-shadow:0 6px 18px rgba(74,115,67,.4)}
@@ -239,6 +239,17 @@
   .rsend{font-family:inherit;font-size:13.5px;font-weight:700;padding:0 16px;border-radius:99px;border:none;background:linear-gradient(135deg,var(--oto),#B04F6A);color:#fff;cursor:pointer}
   .rsend:disabled{opacity:.6}
   .rchip{font-size:11px;font-weight:700;color:var(--ink-soft);background:#F3EEE4;border-radius:99px;padding:2px 8px}
+  /* ===== メモの書き足し ===== */
+  .memo-block{margin-bottom:10px}
+  .memo-block .dlabel{display:block;margin-bottom:3px}
+  .memo-text{white-space:pre-wrap;word-break:break-word;line-height:1.8;color:var(--ink);background:#FAF6EE;border-radius:10px;padding:8px 11px}
+  .memo-text a{color:#2F6DB5;word-break:break-all}
+  .memo-add-btn{display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);background:#fff;border:1.5px dashed var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;margin:2px 0 6px}
+  .memo-form{display:none;flex-direction:column;gap:8px;margin:6px 0 10px}
+  .memo-form.show{display:flex}
+  .memo-form textarea{font-family:inherit;font-size:15px;width:100%;min-height:80px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+  .memo-form textarea:focus{outline:2px solid var(--spark)}
+  .memo-form .form-btns .send{background:linear-gradient(135deg,#5E8C56,#4A7343)}
   #add-fab.diary{background:linear-gradient(135deg,var(--oto),#B04F6A);box-shadow:0 6px 18px rgba(176,79,106,.4)}
   #diary-modal{position:fixed;inset:0;background:rgba(46,49,72,.4);display:none;align-items:flex-end;justify-content:center;z-index:20}
   #diary-modal.show{display:flex}
@@ -411,6 +422,9 @@
     return rows;
   }
   function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+  function linkify(t){
+    return esc(t).replace(/https?:\/\/[^\s<]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';});
+  }
   function personClass(p){if(p.indexOf("マサヒロ")>-1)return "masa";if(p.indexOf("静音")>-1)return "shizu";return "both";}
   function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
   function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},3200);}
@@ -459,7 +473,10 @@
       h+='<div class="drow"><span class="stamp">叶えた！</span>'+(it.date?' <span class="dval">'+esc(it.date)+'</span>':'')+'</div>';
       if(it.omoide) h+='<div class="omoide-block">'+esc(it.omoide)+'</div>';
     }
-    if(it.memo) h+='<div class="drow"><span class="dlabel">メモ</span><span class="dval">'+esc(it.memo)+'</span></div>';
+    if(it.memo) h+='<div class="memo-block"><span class="dlabel">メモ</span><div class="memo-text">'+linkify(it.memo)+'</div></div>';
+    h+='<button class="memo-add-btn" data-act="openmemo" data-key="'+it.key+'">✏️ メモを書き足す</button>';
+    h+='<div class="memo-form" id="mform-'+it.key+'"><textarea id="madd-'+it.key+'" placeholder="例：食べたいもの → 骨付鳥（一鶴）、さぬきうどん。URLを貼ってもOK"></textarea>';
+    h+='<p class="form-msg" id="mmsg-'+it.key+'"></p><div class="form-btns"><button class="send" data-act="sendmemo" data-key="'+it.key+'">書き足す</button><button class="cancel" data-act="closememo" data-key="'+it.key+'">やめとく</button></div></div>';
     it.extras.forEach(function(ex){
       if(/^https?:\/\//.test(ex.value)){
         h+='<div class="drow"><a href="'+esc(ex.value)+'" target="_blank" rel="noopener" style="display:inline-block;color:#fff;background:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 16px;border-radius:99px;">'+esc(ex.label)+' ↗</a></div>';
@@ -468,7 +485,7 @@
       }
     });
     if(!it.done && !it.memo && !it.extras.length){
-      h+='<div class="drow" style="color:var(--ink-soft)">くわしいことは、これからふたりで決めよ。</div>';
+      h+='<div class="drow" style="color:var(--ink-soft);font-size:12.5px">くわしいことは、これからふたりで決めよ。</div>';
     }
     if(!it.done){
       h+='<button class="kanae-btn" data-act="openform" data-key="'+it.key+'">🎆 叶えた！を記録する</button>';
@@ -509,6 +526,27 @@
     var el=e.target.closest("[data-act]");if(!el)return;
     var act=el.dataset.act,key=el.dataset.key,it=find(key);if(!it)return;
     if(act==="toggle"){openKey=(openKey===key)?null:key;render();}
+    if(act==="openmemo"){
+      document.getElementById("mform-"+key).classList.add("show"); el.style.display="none";
+      setTimeout(function(){document.getElementById("madd-"+key).focus();},50); return;
+    }
+    if(act==="closememo"){
+      document.getElementById("mform-"+key).classList.remove("show");
+      var mb=document.querySelector('#card-'+key+' .memo-add-btn'); if(mb) mb.style.display=""; return;
+    }
+    if(act==="sendmemo"){
+      var ta=document.getElementById("madd-"+key), add=(ta.value||"").trim(), mm=document.getElementById("mmsg-"+key);
+      if(!add){ ta.focus(); return; }
+      el.disabled=true; el.textContent="書き足しています…"; mm.classList.remove("show");
+      fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({token:TOKEN,action:"memo_append",item:it.item,person:it.person,text:add})})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(!j.ok) throw new Error(j.error||"error");
+        it.memo=j.memo; openKey=key; render(); toast("✏️ メモに書き足しました"); })
+      .catch(function(){ el.disabled=false; el.textContent="書き足す";
+        mm.textContent="うまく保存できませんでした。書いた内容は残っているので、もう一度どうぞ。"; mm.classList.add("show"); });
+      return;
+    }
     if(act==="openform"){
       if(!GAS_URL){el.textContent="記録のしくみを準備中です🙏";el.disabled=true;return;}
       document.getElementById("form-"+key).classList.add("show");el.style.display="none";
