@@ -319,12 +319,12 @@
     <header>
       <p class="eyebrow">MASAHIRO ✕ SHIZUNE</p>
       <h1>ふたりの<span class="ha">ア</span><span class="oto">プ</span>リ</h1>
-      <p class="subnote">やりたいこと・日記・あそび・音楽を ひとつに</p>
+      <p class="subnote">やりたいこと・日記・アプリ・音楽を ひとつに</p>
       <div class="tabs" role="tablist" aria-label="表示の切り替え">
         <button class="tab" role="tab" id="tab-list" data-tab="list" aria-selected="true">リスト 📝</button>
         <button class="tab" role="tab" id="tab-diary" data-tab="diary" aria-selected="false">日記 📖</button>
-        <button class="tab" role="tab" id="tab-play" data-tab="play" aria-selected="false">あそぶ 🎮</button>
-        <button class="tab" role="tab" id="tab-kiku" data-tab="kiku" aria-selected="false">きく 🎧</button>
+        <button class="tab" role="tab" id="tab-play" data-tab="play" aria-selected="false">アプリ 📱</button>
+        <button class="tab" role="tab" id="tab-kiku" data-tab="kiku" aria-selected="false">聴く 🎧</button>
       </div>
     </header>
 
@@ -408,7 +408,7 @@
 
      <div id="panel-play" style="display:none">
       <div class="play-intro">
-        <p class="big">あそぶ 🎮</p>
+        <p class="big">アプリ 📱</p>
         <p class="sub">ゲームと、ふだん使いのアプリ。タップでひらきます。</p>
       </div>
       <div class="springboard"><div class="app-grid" id="app-grid"></div></div>
@@ -1028,7 +1028,7 @@
       b.setAttribute("aria-label",playing?"一時停止":"再生");
       b.querySelector(".i-play").style.display=playing?"none":""; b.querySelector(".i-pause").style.display=playing?"":"none";
     });
-    document.getElementById("tab-kiku").textContent= playing ? "きく ♪" : "きく 🎧";
+    document.getElementById("tab-kiku").textContent= playing ? "聴く ♪" : "聴く 🎧";
     plQueue();
   }
   function plTime(){
