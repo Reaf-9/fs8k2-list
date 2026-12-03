@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>ふたりの やりたいことリスト</title>
+<title>ふたりのアプリ</title>
+<meta name="apple-mobile-web-app-title" content="ふたりのアプリ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -120,8 +121,8 @@
 
 
   /* ===== タブ ===== */
-  .tabs{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px;margin:22px auto 0;max-width:380px}
-  .tab{flex:1;white-space:nowrap;font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:.04em;padding:9px 10px;border:none;border-radius:99px;background:none;color:var(--ink-soft);cursor:pointer;transition:all .2s ease}
+  .tabs{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px;margin:22px auto 0;max-width:400px}
+  .tab{flex:1;white-space:nowrap;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.02em;padding:9px 4px;border:none;border-radius:99px;background:none;color:var(--ink-soft);cursor:pointer;transition:all .2s ease}
   .tab[aria-selected="true"]{background:var(--ink);color:#fff}
   .tab:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
 
@@ -250,6 +251,59 @@
   .memo-form textarea{font-family:inherit;font-size:15px;width:100%;min-height:80px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
   .memo-form textarea:focus{outline:2px solid var(--spark)}
   .memo-form .form-btns .send{background:linear-gradient(135deg,#5E8C56,#4A7343)}
+  /* ===== きく（プレーヤー） ===== */
+  #player{position:relative;margin:24px 0 0;border-radius:28px;overflow:hidden;color:#FBF6EE;background:#2E3148;box-shadow:0 14px 34px rgba(46,49,72,.28)}
+  #player .pl-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.3);opacity:.55;transform:scale(1.2)}
+  #player .pl-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,49,72,.35),rgba(46,49,72,.86))}
+  #player .pl-in{position:relative;padding:22px 22px 20px}
+  .pl-art{display:block;width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover;background:#3B3F5C;box-shadow:0 12px 28px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  #player.paused .pl-art{transform:scale(.9)}
+  .pl-meta{display:flex;align-items:center;gap:12px;margin-top:20px}
+  .pl-meta .tt{flex:1;min-width:0}
+  .pl-title{font-family:"Kaisei Decol",serif;font-size:21px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pl-artist{font-size:14px;color:rgba(251,246,238,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pl-round{flex:none;width:38px;height:38px;border-radius:50%;border:none;background:rgba(251,246,238,.16);color:#FBF6EE;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .pl-round svg{width:19px;height:19px}
+  .pl-round[aria-pressed="true"]{background:#FBF6EE;color:#2E3148}
+  .pl-seek{margin-top:18px}
+  .pl-seek input{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:none;margin:0;cursor:pointer}
+  .pl-seek input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#FBF6EE var(--p,0%),rgba(251,246,238,.25) var(--p,0%))}
+  .pl-seek input::-moz-range-track{height:6px;border-radius:3px;background:rgba(251,246,238,.25)}
+  .pl-seek input::-moz-range-progress{height:6px;border-radius:3px;background:#FBF6EE}
+  .pl-seek input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#FBF6EE;margin-top:-4px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .pl-seek input::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:#FBF6EE}
+  .pl-times{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(251,246,238,.6);font-variant-numeric:tabular-nums}
+  .pl-ctrl{display:flex;align-items:center;justify-content:center;gap:34px;margin:14px 0 6px}
+  .pl-btn{border:none;background:none;color:#FBF6EE;cursor:pointer;padding:6px;display:flex;border-radius:50%;transition:transform .12s ease}
+  .pl-btn:active{transform:scale(.88)}
+  .pl-btn svg{width:38px;height:38px}
+  .pl-btn.main svg{width:54px;height:54px}
+  .pl-btn:focus-visible,.pl-round:focus-visible,.q-row:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+  .pl-foot{display:flex;justify-content:flex-end;margin-top:4px}
+  /* キュー表示 */
+  #player .v-queue{display:none}
+  #player.queue .v-now{display:none}
+  #player.queue .v-queue{display:block}
+  .q-head{display:flex;align-items:center;gap:12px}
+  .q-head img{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#3B3F5C}
+  .q-modes{display:flex;gap:8px;margin:16px 0 14px}
+  .q-modes button{flex:1;height:40px;border-radius:12px;border:none;background:rgba(251,246,238,.14);color:#FBF6EE;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .q-modes button svg{width:20px;height:20px}
+  .q-modes button[aria-pressed="true"]{background:#FBF6EE;color:#2E3148}
+  .q-label{font-family:"Kaisei Decol",serif;font-size:16px;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
+  .q-list{list-style:none;max-height:300px;overflow-y:auto;margin:0 -8px}
+  .q-row{width:100%;display:flex;align-items:center;gap:12px;padding:7px 8px;border:none;border-radius:12px;background:none;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+  .q-row.cur{background:rgba(251,246,238,.14)}
+  .q-row img{flex:none;width:46px;height:46px;border-radius:8px;object-fit:cover;background:#3B3F5C}
+  .q-row .tt{flex:1;min-width:0}
+  .q-row .t1{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .q-row .t2{font-size:12.5px;color:rgba(251,246,238,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .q-row .eq{flex:none;font-size:12px;color:rgba(251,246,238,.75)}
+  .q-empty{font-size:12.5px;color:rgba(251,246,238,.6);padding:10px 8px 2px}
+  .q-mini{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(251,246,238,.16)}
+  .q-mini .pl-seek{flex:1;margin:0}
+  .kiku-note{text-align:center;font-size:11.5px;color:var(--ink-soft);margin-top:14px}
+  @media (prefers-reduced-motion: reduce){.pl-art{transition:none}}
   #add-fab.diary{background:linear-gradient(135deg,var(--oto),#B04F6A);box-shadow:0 6px 18px rgba(176,79,106,.4)}
   #diary-modal{position:fixed;inset:0;background:rgba(46,49,72,.4);display:none;align-items:flex-end;justify-content:center;z-index:20}
   #diary-modal.show{display:flex}
@@ -264,12 +318,13 @@
   <div class="wrap">
     <header>
       <p class="eyebrow">MASAHIRO ✕ SHIZUNE</p>
-      <h1>ふたりの<br>やりたいこと<span class="ha">リ</span><span class="oto">ス</span>ト</h1>
-      <p class="subnote">タップで くわしく／下のボタンで 追加できるよ</p>
+      <h1>ふたりの<span class="ha">ア</span><span class="oto">プ</span>リ</h1>
+      <p class="subnote">やりたいこと・日記・あそび・音楽を ひとつに</p>
       <div class="tabs" role="tablist" aria-label="表示の切り替え">
-        <button class="tab" role="tab" id="tab-list" data-tab="list" aria-selected="true">やりたいこと</button>
+        <button class="tab" role="tab" id="tab-list" data-tab="list" aria-selected="true">リスト 📝</button>
         <button class="tab" role="tab" id="tab-diary" data-tab="diary" aria-selected="false">日記 📖</button>
         <button class="tab" role="tab" id="tab-play" data-tab="play" aria-selected="false">あそぶ 🎮</button>
+        <button class="tab" role="tab" id="tab-kiku" data-tab="kiku" aria-selected="false">きく 🎧</button>
       </div>
     </header>
 
@@ -312,6 +367,43 @@
       <div id="diary-loading" class="empty dots">日記をひらいています</div>
       <div id="diary-list"></div>
       <p class="empty" id="diary-empty" style="display:none">まだ白紙のノートです。<br>下の「日記を書く」から最初の1ページをどうぞ。</p>
+     </div>
+
+     <div id="panel-kiku" style="display:none">
+      <div id="player" class="paused">
+        <div class="pl-bg" id="pl-bg"></div><div class="pl-shade"></div>
+        <div class="pl-in">
+          <div class="v-now">
+            <img class="pl-art" id="pl-art" alt="">
+            <div class="pl-meta"><div class="tt"><div class="pl-title" id="pl-title">—</div><div class="pl-artist" id="pl-artist"></div></div>
+              <button class="pl-round" id="pl-queue-btn" aria-label="曲のリストをひらく"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/></svg></button></div>
+            <div class="pl-seek"><input type="range" id="pl-seek" min="0" max="1000" value="0" aria-label="再生位置"></div>
+            <div class="pl-times"><span id="pl-cur">0:00</span><span id="pl-rest">-0:00</span></div>
+            <div class="pl-ctrl">
+              <button class="pl-btn" data-pl="prev" aria-label="前の曲"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.2 12 20 6.2v11.6zM2.6 12l8.8-5.8v11.6z"/></svg></button>
+              <button class="pl-btn main" data-pl="toggle" aria-label="再生"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-play" d="M7 4.500v15l13-7.500z"/><path class="i-pause" d="M6.500 4.500h4v15h-4zM13.500 4.500h4v15h-4z" style="display:none"/></svg></button>
+              <button class="pl-btn" data-pl="next" aria-label="次の曲"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 12 4 6.2v11.6zM21.4 12l-8.8-5.8v11.6z"/></svg></button>
+            </div>
+          </div>
+          <div class="v-queue">
+            <div class="q-head"><img id="q-art" alt=""><div class="tt" style="flex:1;min-width:0"><div class="pl-title" id="q-title" style="font-size:18px">—</div><div class="pl-artist" id="q-artist"></div></div>
+              <button class="pl-round" id="pl-queue-close" aria-label="リストをとじる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+            <div class="q-modes">
+              <button id="pl-shuffle" aria-pressed="false" aria-label="シャッフル"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2.5 0 3.8 1.4 5.2 4.2l.6 1.2c1.4 2.800 2.7 4.100 5.200 4.100H21M3 17h3.500c1.400 0 2.400-.5 3.300-1.500M21 7h-3.500c-1.400 0-2.400.5-3.300 1.500"/><path d="m18.500 4.500 2.500 2.500-2.500 2.500M18.500 14.500l2.500 2.500-2.500 2.500"/></svg></button>
+              <button id="pl-repeat" aria-pressed="false" aria-label="リピート"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H19M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5"/><path d="m16.500 3.500 2.500 2.500-2.500 2.500M7.500 15.500 5 18l2.500 2.500"/></svg></button>
+            </div>
+            <div class="q-label">曲のリスト</div>
+            <ul class="q-list" id="q-list"></ul>
+            <div class="q-mini">
+              <button class="pl-btn" data-pl="toggle" aria-label="再生"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:32px;height:32px"><path class="i-play" d="M7 4.500v15l13-7.500z"/><path class="i-pause" d="M6.500 4.500h4v15h-4zM13.500 4.500h4v15h-4z" style="display:none"/></svg></button>
+              <div class="pl-seek"><input type="range" id="pl-seek2" min="0" max="1000" value="0" aria-label="再生位置"></div>
+              <button class="pl-btn" data-pl="next" aria-label="次の曲"><span style="display:flex;width:30px;height:30px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 12 4 6.2v11.6zM21.4 12l-8.8-5.8v11.6z"/></svg></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="kiku-note">ふたりの曲が増えたら、ここに並んでいきます🎧</p>
+      <audio id="pl-audio" preload="metadata"></audio>
      </div>
 
      <div id="panel-play" style="display:none">
@@ -889,6 +981,85 @@
   });
   renderApps();
 
+  /* ===================== きく ===================== */
+  // 曲を増やすときはここに1行足すだけ（src=音源ファイル、cover=ジャケット画像）
+  var TRACKS=[
+    {title:"ちにみに", artist:"マサヒロ", src:"kiku-chinimini.mp3", cover:"kiku-chinimini.jpg"}
+  ];
+  var au=document.getElementById("pl-audio"), plEl=document.getElementById("player");
+  var plIdx=0, plShuffle=false, plRepeat=false, plReady=false, plSeeking=false;
+  function fmt(t){ if(!isFinite(t)||t<0) t=0; var m=Math.floor(t/60), x=Math.floor(t%60); return m+":"+(x<10?"0":"")+x; }
+  function plLoad(i,autoplay){
+    if(!TRACKS.length) return;
+    plIdx=(i+TRACKS.length)%TRACKS.length; var t=TRACKS[plIdx];
+    au.src=t.src; plReady=true;
+    ["pl-art","q-art"].forEach(function(id){ var im=document.getElementById(id); im.src=t.cover||""; im.alt=t.title+" のジャケット"; });
+    document.getElementById("pl-bg").style.backgroundImage=t.cover?'url("'+t.cover+'")':"none";
+    ["pl-title","q-title"].forEach(function(id){document.getElementById(id).textContent=t.title;});
+    ["pl-artist","q-artist"].forEach(function(id){document.getElementById(id).textContent=t.artist||"";});
+    plTime(); plQueue();
+    if("mediaSession" in navigator){ try{
+      navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||"",album:"ふたりのアプリ",
+        artwork:t.cover?[{src:new URL(t.cover,location.href).href,sizes:"640x640",type:"image/jpeg"}]:[]});
+    }catch(e){} }
+    if(autoplay) plPlay();
+  }
+  function plPlay(){ if(!plReady) plLoad(plIdx,false); var p=au.play(); if(p&&p.catch) p.catch(function(){}); }
+  function plToggle(){ if(au.paused) plPlay(); else au.pause(); }
+  function plNext(auto){
+    if(plShuffle && TRACKS.length>1){ var n; do{ n=Math.floor(Math.random()*TRACKS.length); }while(n===plIdx); plLoad(n,true); return; }
+    if(auto && plIdx===TRACKS.length-1 && !plRepeat){ plLoad(0,false); return; }  // 最後まで聴いたら頭に戻して止める
+    plLoad(plIdx+1,true);
+  }
+  function plPrev(){ if(au.currentTime>3){ au.currentTime=0; return; } plLoad(plIdx-1,true); }
+  function plState(){
+    var playing=!au.paused; plEl.classList.toggle("paused",!playing);
+    document.querySelectorAll('[data-pl="toggle"]').forEach(function(b){
+      b.setAttribute("aria-label",playing?"一時停止":"再生");
+      b.querySelector(".i-play").style.display=playing?"none":""; b.querySelector(".i-pause").style.display=playing?"":"none";
+    });
+    document.getElementById("tab-kiku").textContent= playing ? "きく ♪" : "きく 🎧";
+    plQueue();
+  }
+  function plTime(){
+    var d=au.duration, c=au.currentTime||0, ok=isFinite(d)&&d>0, p=ok?c/d*1000:0;
+    if(!plSeeking) ["pl-seek","pl-seek2"].forEach(function(id){ var r=document.getElementById(id); r.value=p; r.style.setProperty("--p",(p/10)+"%"); });
+    document.getElementById("pl-cur").textContent=fmt(c);
+    document.getElementById("pl-rest").textContent="-"+fmt(ok?d-c:0);
+  }
+  function plQueue(){
+    var h="";
+    TRACKS.forEach(function(t,i){
+      h+='<li><button class="q-row'+(i===plIdx?' cur':'')+'" data-q="'+i+'"><img src="'+esc(t.cover||"")+'" alt=""><span class="tt"><span class="t1" style="display:block">'+esc(t.title)+'</span><span class="t2" style="display:block">'+esc(t.artist||"")+'</span></span>'+(i===plIdx?'<span class="eq">'+(au.paused?'⏸':'♪ 再生中')+'</span>':'')+'</button></li>';
+    });
+    if(TRACKS.length<2) h+='<li class="q-empty">次の曲ができたら、ここに並びます。</li>';
+    document.getElementById("q-list").innerHTML=h;
+  }
+  ["pl-seek","pl-seek2"].forEach(function(id){
+    var r=document.getElementById(id);
+    r.addEventListener("input",function(){ plSeeking=true; r.style.setProperty("--p",(r.value/10)+"%"); });
+    r.addEventListener("change",function(){ if(isFinite(au.duration)) au.currentTime=au.duration*r.value/1000; plSeeking=false; });
+  });
+  document.getElementById("panel-kiku").addEventListener("click",function(e){
+    var b=e.target.closest("[data-pl]"); if(b){ ({toggle:plToggle,next:function(){plNext(false);},prev:plPrev})[b.dataset.pl](); return; }
+    var q=e.target.closest("[data-q]"); if(q){ var i=+q.dataset.q; if(i===plIdx&&plReady) plToggle(); else plLoad(i,true); }
+  });
+  document.getElementById("pl-queue-btn").addEventListener("click",function(){ plEl.classList.add("queue"); });
+  document.getElementById("pl-queue-close").addEventListener("click",function(){ plEl.classList.remove("queue"); });
+  document.getElementById("pl-shuffle").addEventListener("click",function(){ plShuffle=!plShuffle; this.setAttribute("aria-pressed",plShuffle?"true":"false"); toast(plShuffle?"シャッフル：オン":"シャッフル：オフ"); });
+  document.getElementById("pl-repeat").addEventListener("click",function(){ plRepeat=!plRepeat; this.setAttribute("aria-pressed",plRepeat?"true":"false"); toast(plRepeat?"リピート：オン":"リピート：オフ"); });
+  au.addEventListener("play",plState); au.addEventListener("pause",plState);
+  au.addEventListener("timeupdate",plTime); au.addEventListener("loadedmetadata",plTime);
+  au.addEventListener("ended",function(){ if(plRepeat&&TRACKS.length===1){ au.currentTime=0; plPlay(); } else plNext(true); });
+  au.addEventListener("error",function(){ if(plReady){ plState(); toast("この曲の音源は準備中です🎧"); } });
+  if("mediaSession" in navigator){ try{
+    navigator.mediaSession.setActionHandler("play",plPlay);
+    navigator.mediaSession.setActionHandler("pause",function(){au.pause();});
+    navigator.mediaSession.setActionHandler("previoustrack",plPrev);
+    navigator.mediaSession.setActionHandler("nexttrack",function(){plNext(false);});
+  }catch(e){} }
+  plLoad(0,false);
+
   /* ---- タブ切り替え ---- */
   function setTab(t){
     currentTab=t;
@@ -896,12 +1067,16 @@
     document.getElementById("tab-diary").setAttribute("aria-selected",t==="diary"?"true":"false");
     document.getElementById("tab-play").setAttribute("aria-selected",t==="play"?"true":"false");
     document.getElementById("panel-play").style.display=t==="play"?"block":"none";
+    document.getElementById("tab-kiku").setAttribute("aria-selected",t==="kiku"?"true":"false");
+    document.getElementById("panel-kiku").style.display=t==="kiku"?"block":"none";
     document.getElementById("panel-list").style.display=t==="list"?"block":"none";
     document.getElementById("panel-diary").style.display=t==="diary"?"block":"none";
     var fab=document.getElementById("add-fab");
     fab.textContent= t==="diary" ? "日記を書く" : "やりたいことを追加";
+    document.querySelector("header h1").style.display = t==="kiku" ? "none" : "";
+    document.querySelector("header .subnote").style.display = t==="kiku" ? "none" : "";
     fab.classList.toggle("diary", t==="diary");
-    fab.style.display = t==="play" ? "none" : "block";
+    fab.style.display = (t==="play"||t==="kiku") ? "none" : "block";
     lsSet("fs8k2-tab",t);
     if(t==="diary" && !diaryLoaded) loadDiary();
   }
@@ -971,7 +1146,7 @@
       msgEl.textContent="うまく残せませんでした。書いた内容は消えていないので、もう一度どうぞ。"; msgEl.classList.add("show"); });
   });
 
-  var startTab = location.hash==="#diary" ? "diary" : location.hash==="#play" ? "play" : (lsGet("fs8k2-tab")||"list");
+  var startTab = location.hash==="#diary" ? "diary" : location.hash==="#play" ? "play" : location.hash==="#kiku" ? "kiku" : (lsGet("fs8k2-tab")||"list");
 
   function showError(){document.getElementById("loading").style.display="none";document.getElementById("error").style.display="block";}
   fetch(CSV_URL+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
