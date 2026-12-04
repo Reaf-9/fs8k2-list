@@ -258,6 +258,19 @@
   #player .pl-in{position:relative;padding:22px 22px 20px}
   .pl-art{display:block;width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover;background:#3B3F5C;box-shadow:0 12px 28px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,1,.36,1)}
   #player.paused .pl-art{transform:scale(.9)}
+  .pl-stage{position:relative;aspect-ratio:1}
+  .pl-lyr{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;padding:38% 6px;opacity:0;visibility:hidden;transition:opacity .3s;
+    -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+  .pl-lyr::-webkit-scrollbar{display:none}
+  .pl-stage.lyr .pl-lyr{opacity:1;visibility:visible}
+  .pl-stage.lyr .pl-art{opacity:0;pointer-events:none}
+  .pl-art{transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s}
+  .ly{display:block;width:100%;border:none;background:none;text-align:left;font:inherit;font-size:21px;font-weight:800;line-height:1.45;color:rgba(251,246,238,.38);padding:6px 4px;cursor:pointer;transition:color .25s,transform .25s;transform-origin:left center}
+  .ly.gap{margin-top:22px}
+  .ly.past{color:rgba(251,246,238,.6)}
+  .ly.on{color:#FBF6EE;transform:scale(1.04)}
+  .pl-date{font-size:11px;letter-spacing:.06em;color:rgba(251,246,238,.5);margin-top:3px}
+  @media (prefers-reduced-motion: reduce){.pl-lyr,.ly{transition:none}}
   .pl-meta{display:flex;align-items:center;gap:12px;margin-top:20px}
   .pl-meta .tt{flex:1;min-width:0}
   .pl-title{font-family:"Kaisei Decol",serif;font-size:21px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -374,8 +387,9 @@
         <div class="pl-bg" id="pl-bg"></div><div class="pl-shade"></div>
         <div class="pl-in">
           <div class="v-now">
-            <img class="pl-art" id="pl-art" alt="">
-            <div class="pl-meta"><div class="tt"><div class="pl-title" id="pl-title">—</div><div class="pl-artist" id="pl-artist"></div></div>
+            <div class="pl-stage" id="pl-stage"><img class="pl-art" id="pl-art" alt=""><div class="pl-lyr" id="pl-lyr" aria-label="歌詞"></div></div>
+            <div class="pl-meta"><div class="tt"><div class="pl-title" id="pl-title">—</div><div class="pl-artist" id="pl-artist"></div><div class="pl-date" id="pl-date"></div></div>
+              <button class="pl-round" id="pl-lyr-btn" aria-pressed="false" aria-label="歌詞をひらく"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.500 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7.500 9.500h9M7.500 13h5.500"/></svg></button>
               <button class="pl-round" id="pl-queue-btn" aria-label="曲のリストをひらく"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/></svg></button></div>
             <div class="pl-seek"><input type="range" id="pl-seek" min="0" max="1000" value="0" aria-label="再生位置"></div>
             <div class="pl-times"><span id="pl-cur">0:00</span><span id="pl-rest">-0:00</span></div>
@@ -994,7 +1008,53 @@
   /* ===================== きく ===================== */
   // 曲を増やすときはここに1行足すだけ（src=音源ファイル、cover=ジャケット画像）
   var TRACKS=[
-    {title:"ちにみに", artist:"マサヒロ", src:"kiku-chinimini.mp3", cover:"kiku-chinimini.jpg"}
+    {title:"ちにみに", artist:"マサヒロ", src:"kiku-chinimini.mp3", cover:"kiku-chinimini.jpg", date:"2026.12.03",
+     // 歌詞：[はじまりの秒, ことば, 1=前に行間]
+     lyrics:[
+      [0.7,"三十年前の入園式"],
+      [3.9,"同じ写真に写ってたらしい"],
+      [6.9,"そんな伏線ありますか"],
+      [10.1,"運命ってことにしとこ"],
+      [12.4,"七時六分に鳴らす電話",1],
+      [16.6,"「寝てる」って声がもう可愛い"],
+      [20.2,"ちにみに",1],
+      [22.1,"言葉にならんくらい"],
+      [24.3,"好きが溢れて指が滑るだけ"],
+      [27.2,"ちにみに"],
+      [28.2,"意味なんかないけど"],
+      [30.5,"君と俺だけの合言葉"],
+      [33.7,"会いたいって打つ前に"],
+      [39.8,"もう会いたいって思ってる"],
+      [47.0,"深夜二時のトーク画面",1],
+      [49.8,"ごめんねばっかり並べる君に"],
+      [52.9,"ごめんね禁止ウィーク宣言"],
+      [56.4,"代わりにありがとうを置いていく"],
+      [59.7,"帰り道が楽しいなんて",1],
+      [63.0,"会える夜は全部そうやった"],
+      [67.1,"ちにみに",1],
+      [68.5,"伝えたいことだけが"],
+      [70.8,"渋滞してる 夜の県道"],
+      [73.6,"ちにみに"],
+      [75.1,"ふざけた言葉でも"],
+      [76.8,"君が笑うならそれでいい"],
+      [80.2,"まだ内緒のふたりやけど"],
+      [83.5,"いつか胸張って並びたい"],
+      [91.9,"バナナと栗 アホみたいな合言葉",1],
+      [96.5,"三年分みたいな四ヶ月"],
+      [99.5,"しんどい話も全部聞くから"],
+      [102.8,"笑っててほしいだけやねん"],
+      [105.7,"今が当たり前じゃないこと"],
+      [109.4,"帰り道にいつも思ってる"],
+      [115.1,"ちにみに",1],
+      [116.6,"一緒に住めたらな"],
+      [118.7,"七時六分はもう要らんくなるな"],
+      [122.2,"ちにみに"],
+      [123.5,"何回でも言うわ"],
+      [125.5,"大好きやで ずっとやで"],
+      [128.6,"言葉足らずの俺の"],
+      [132.0,"精一杯の ちにみに"],
+      [137.9,"ちにみに",1]
+     ]}
   ];
   var au=document.getElementById("pl-audio"), plEl=document.getElementById("player");
   var plIdx=0, plShuffle=false, plRepeat=false, plReady=false, plSeeking=false, plWant=false, plBroken=false;
@@ -1007,6 +1067,8 @@
     document.getElementById("pl-bg").style.backgroundImage=t.cover?'url("'+t.cover+'")':"none";
     ["pl-title","q-title"].forEach(function(id){document.getElementById(id).textContent=t.title;});
     ["pl-artist","q-artist"].forEach(function(id){document.getElementById(id).textContent=t.artist||"";});
+    document.getElementById("pl-date").textContent=t.date?t.date+" にできた曲":"";
+    lyBuild(t);
     plTime(); plQueue();
     if("mediaSession" in navigator){ try{
       navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||"",album:"ふたりのアプリ",
@@ -1059,6 +1121,28 @@
   document.getElementById("pl-shuffle").addEventListener("click",function(){ plShuffle=!plShuffle; this.setAttribute("aria-pressed",plShuffle?"true":"false"); toast(plShuffle?"シャッフル：オン":"シャッフル：オフ"); });
   document.getElementById("pl-repeat").addEventListener("click",function(){ plRepeat=!plRepeat; this.setAttribute("aria-pressed",plRepeat?"true":"false"); toast(plRepeat?"リピート：オン":"リピート：オフ"); });
   au.addEventListener("play",plState); au.addEventListener("pause",plState);
+  /* 歌詞 */
+  var lyBox=document.getElementById("pl-lyr"), lyStage=document.getElementById("pl-stage"), lyBtn=document.getElementById("pl-lyr-btn"), lyCur=-2, lyTouch=0;
+  function lyBuild(t){
+    lyBox.innerHTML=""; lyCur=-2; var ls=t.lyrics||[];
+    lyBtn.style.display=ls.length?"":"none"; if(!ls.length) lyShow(false);
+    ls.forEach(function(l,i){ var b=document.createElement("button"); b.type="button"; b.className="ly"+(l[2]?" gap":""); b.textContent=l[1]; b.dataset.i=i; lyBox.appendChild(b); });
+  }
+  function lyShow(on){ lyStage.classList.toggle("lyr",on); lyBtn.setAttribute("aria-pressed",on?"true":"false"); lyBtn.setAttribute("aria-label",on?"ジャケットにもどす":"歌詞をひらく"); if(on){ lyCur=-2; lyTouch=0; lySync(true); } }
+  function lySync(jump){
+    var ls=(TRACKS[plIdx]||{}).lyrics||[]; if(!ls.length||!lyStage.classList.contains("lyr")) return;
+    var t=au.currentTime+0.25, n=-1; for(var i=0;i<ls.length;i++){ if(ls[i][0]<=t) n=i; else break; }
+    if(n===lyCur&&!jump) return; lyCur=n;
+    var k=lyBox.children; for(var j=0;j<k.length;j++){ k[j].classList.toggle("on",j===n); k[j].classList.toggle("past",j<n); }
+    if(Date.now()-lyTouch<3000&&!jump) return;
+    var el=k[Math.max(n,0)]; if(!el) return;
+    var top=el.offsetTop-(lyBox.clientHeight-el.offsetHeight)/2;
+    try{ lyBox.scrollTo({top:top,behavior:jump?"auto":"smooth"}); }catch(e){ lyBox.scrollTop=top; }
+  }
+  lyBtn.addEventListener("click",function(){ lyShow(!lyStage.classList.contains("lyr")); });
+  ["touchstart","wheel"].forEach(function(ev){ lyBox.addEventListener(ev,function(){ lyTouch=Date.now(); },{passive:true}); });
+  lyBox.addEventListener("click",function(e){ var b=e.target.closest(".ly"); if(!b) return; var l=TRACKS[plIdx].lyrics[+b.dataset.i]; lyTouch=0; try{ au.currentTime=l[0]; }catch(_){} lySync(true); });
+  au.addEventListener("timeupdate",function(){ lySync(false); }); au.addEventListener("seeked",function(){ lySync(false); });
   au.addEventListener("timeupdate",plTime); au.addEventListener("loadedmetadata",plTime);
   au.addEventListener("ended",function(){ if(plRepeat&&TRACKS.length===1){ au.currentTime=0; plPlay(); } else plNext(true); });
   au.addEventListener("error",function(){ plBroken=true; plState(); if(plWant){ plWant=false; toast("この曲の音源は準備中です🎧"); } });
