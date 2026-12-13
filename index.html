@@ -325,6 +325,19 @@
   .modal-card .send.oto{background:linear-gradient(135deg,var(--oto),#B04F6A)}
 
   footer{margin-top:44px;text-align:center;font-size:11.5px;color:#A8A390;line-height:1.9}
+
+  /* デートまでのカウントダウン（ひらくたびに表示） */
+  #cdn{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(36,38,58,.94);color:#FBF6EE;text-align:center;cursor:pointer;opacity:0;transition:opacity .5s}
+  #cdn.on{opacity:1}
+  #cdn .c1{font-family:"Kaisei Decol",serif;font-size:17px;letter-spacing:.18em;opacity:.85}
+  #cdn .c2{font-family:"Kaisei Decol",serif;font-weight:700;line-height:1;margin:18px 0 6px;display:flex;align-items:baseline;gap:10px}
+  #cdn .c2 small{font-size:22px;font-weight:500;letter-spacing:.1em}
+  #cdn .c2 b{font-size:clamp(96px,34vw,150px);color:#F4D58A;transform:scale(.6);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+  #cdn.on .c2 b{transform:scale(1);opacity:1}
+  #cdn .c2.today{font-size:clamp(54px,17vw,80px);color:#F4D58A}
+  #cdn .c3{font-size:13px;letter-spacing:.12em;opacity:.6;margin-top:22px}
+  #cdn .c4{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font-size:11.5px;letter-spacing:.14em;opacity:.45}
+  @media (prefers-reduced-motion: reduce){#cdn,#cdn .c2 b{transition:none}}
 </style>
 </head>
 <body>
@@ -1319,6 +1332,19 @@
   function showError(){document.getElementById("loading").style.display="none";document.getElementById("error").style.display="block";}
   fetch(CSV_URL+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
     .then(function(t){boot(parseCSV(t));}).catch(showError);
+})();
+</script>
+<div id="cdn" role="dialog" aria-label="デートまでのカウントダウン"><div class="c1">誕生日デートまで</div><div class="c2" id="cdn-n"></div><div class="c3">2026.12.19</div><div class="c4">タップでとじる</div></div>
+<script>
+(function(){
+  // 12/19 までの日数を、ひらくたびに表示（12/14〜12/19のあいだだけ）
+  var START=new Date(2026,11,14), DAY=new Date(2026,11,19), m=/[?&]cd=(\d{1,2})/.exec(location.search), now=m?new Date(2026,11,+m[1]):new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var left=Math.round((DAY-today)/86400000); if(today<START||left<0) return;
+  var el=document.getElementById("cdn"), n=document.getElementById("cdn-n");
+  if(left===0){ n.className="c2 today"; n.textContent="きょう 🎂"; el.querySelector(".c1").textContent="誕生日デートは"; } else { n.innerHTML="<small>あと</small><b>"+left+"</b><small>日</small>"; }
+  el.style.display="flex"; void el.offsetWidth; setTimeout(function(){ el.classList.add("on"); },40);
+  var done=false; function close(){ if(done) return; done=true; el.classList.remove("on"); setTimeout(function(){ el.style.display="none"; },550); }
+  el.addEventListener("click",close); setTimeout(close,4200);
 })();
 </script>
 </body>
