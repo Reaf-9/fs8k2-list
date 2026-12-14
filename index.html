@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="ふたりのアプリ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#FBF6EE;--ink:#2E3148;--ink-soft:#6A6D85;
@@ -346,7 +346,30 @@
   #cdn .c2.today{font-size:clamp(54px,17vw,80px);color:#F4D58A}
   #cdn .c3{font-size:13px;letter-spacing:.12em;opacity:.6;margin-top:22px}
   #cdn .c4{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font-size:11.5px;letter-spacing:.14em;opacity:.45}
+  #cdn .c5{margin-top:30px;font-size:15px;line-height:2.1;letter-spacing:.08em;opacity:.92}
+  #cdn .c5 span{display:block}
+  #cdn .c5 .sub{margin-top:14px;padding-top:14px;border-top:1px solid rgba(251,246,238,.22);font-size:13.5px;color:#F4D58A}
   @media (prefers-reduced-motion: reduce){#cdn,#cdn .c2 b{transition:none}}
+  #ph,#hb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#24263A;color:#FBF6EE;text-align:center;padding:18px 20px calc(18px + env(safe-area-inset-bottom));opacity:0;transition:opacity .45s}
+  #ph{z-index:9998} #hb{z-index:9999}
+  #ph.on,#hb.on{opacity:1}
+  #ph .p1{font-family:"Kaisei Decol",serif;font-size:21px;font-weight:700;letter-spacing:.08em}
+  #ph .p2{font-size:14px;line-height:1.9;letter-spacing:.06em;opacity:.85;margin-top:10px}
+  #ph .pf{width:min(56vw,230px);background:#FBF6EE;border-radius:6px;padding:12px 12px 0;margin:26px 0 6px;transform:rotate(-2.5deg);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  #ph .pf i{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;border:2px dashed #b9b4a8;border-radius:3px;font-style:normal;font-size:52px}
+  #ph .pf em{display:block;font-style:normal;font-family:"Kaisei Decol",serif;font-size:13px;letter-spacing:.14em;color:#24263A;padding:9px 0 11px}
+  #ph .pc,#hb .hc{display:flex;flex-direction:column;gap:10px;width:min(78vw,300px);margin-top:20px}
+  #ph button,#hb button{font:inherit;font-size:17px;font-weight:700;color:#24263A;background:#F4D58A;border:none;border-radius:999px;padding:13px 10px;min-height:48px;cursor:pointer;transition:transform .15s}
+  #ph button:active,#hb button:active{transform:scale(.97)}
+  #ph button.sub,#hb button.sub{background:transparent;color:#FBF6EE;font-size:14px;font-weight:500;opacity:.7;min-height:44px;padding:8px}
+  #ph .pm{min-height:22px;margin-top:8px;font-size:14.5px;color:#F4D58A}
+  #hb .h1{font-family:"Great Vibes","Kaisei Decol",cursive;font-size:clamp(54px,17vw,84px);line-height:1.15;color:#F4D58A;transform:translateY(12px);opacity:0;transition:transform 1s ease,opacity 1s ease}
+  #hb.on .h1{transform:none;opacity:1}
+  #hb .h2{font-size:13px;letter-spacing:.2em;opacity:.6;margin-top:10px}
+  #hb .h3{font-family:"Kaisei Decol",serif;font-size:19px;font-weight:700;letter-spacing:.1em;margin-top:34px}
+  #hb .h4{font-size:14.5px;line-height:2;letter-spacing:.06em;opacity:.9;margin-top:12px}
+  #hb .h5{font-size:11.5px;letter-spacing:.1em;opacity:.5;margin-top:14px}
+  @media (prefers-reduced-motion: reduce){#ph,#hb,#hb .h1{transition:none}}
   /* いつの写真でしょうクイズ（カウントダウンのあとに表示。正解するとアプリが使える） */
   #qz{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;flex-direction:column;background:#24263A;color:#FBF6EE;text-align:center;padding:18px 20px calc(18px + env(safe-area-inset-bottom));opacity:0;transition:opacity .45s;overflow-y:auto}
   #qz.on{opacity:1}
@@ -1170,7 +1193,7 @@
   ];
   var au=document.getElementById("pl-audio"), plEl=document.getElementById("player");
   // 公開日（release）が来るまでは曲リストに出さない
-  (function(){ var pv=/[?&]preview=1220/.test(location.search), n=new Date(), today=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
+  (function(){ var pv=/[?&](preview=1220|cd=20)/.test(location.search), n=new Date(), today=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
     TRACKS=TRACKS.filter(function(t){ return !t.release||pv||today>=t.release; }); })();
   var plIdx=0, plShuffle=false, plRepeat=false, plReady=false, plSeeking=false, plWant=false, plBroken=false;
   function fmt(t){ if(!isFinite(t)||t<0) t=0; var m=Math.floor(t/60), x=Math.floor(t%60); return m+":"+(x<10?"0":"")+x; }
@@ -1220,6 +1243,7 @@
   function mvClose(){ var x=document.getElementById("mvx"), v=document.getElementById("mvx-v"); try{ v.pause(); }catch(e){} x.style.display="none"; }
   document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#mvx-x")) mvClose(); });
   document.getElementById("pl-mv").addEventListener("click",function(){ mvOpen(TRACKS[plIdx]); });
+  window.hbMV=function(){ for(var i=0;i<TRACKS.length;i++){ if(TRACKS[i].mv){ mvOpen(TRACKS[i]); return; } } };
   function plQueue(){
     var h="";
     TRACKS.forEach(function(t,i){
@@ -1371,21 +1395,36 @@
 </script>
 <div id="mvx" role="dialog" aria-label="ミュージックビデオ"><button type="button" class="x" id="mvx-x" aria-label="とじる">×</button><video id="mvx-v" controls playsinline preload="none"></video></div>
 <div id="qz" role="dialog" aria-label="いつの写真でしょうクイズ"><div class="q1">これは いつの写真でしょう？</div><div class="qp"><img id="qz-img" alt="クイズの写真"></div><div class="qc" id="qz-c"></div><div class="qm" id="qz-m" aria-live="polite"></div></div>
-<div id="cdn" role="dialog" aria-label="デートまでのカウントダウン"><div class="c1">誕生日デートまで</div><div class="c2" id="cdn-n"></div><div class="c3">2026.12.19</div><div class="c4">タップでとじる</div></div>
+<div id="ph" role="dialog" aria-label="ふたりで写真を撮ろう"><div class="p1">ふたりで 写真を撮ろう 📸</div><div class="p2">きょうの記念に、まず1枚。<br>ならんで、はい チーズ。</div><div class="pf"><i>📷</i><em>2026.12.19</em></div><div class="pc"><button type="button" id="ph-ok">撮った！</button><button type="button" class="sub" id="ph-later">あとで撮る</button></div><div class="pm" id="ph-m" aria-live="polite"></div></div>
+<div id="hb" role="dialog" aria-label="お誕生日おめでとう"><div class="h1">Happy Birthday</div><div class="h2">2026.12.20</div><div class="h3">お誕生日おめでとう 🎂</div><div class="h4">きょうのために、<br>曲とミュージックビデオを作りました。</div><div class="hc"><button type="button" id="hb-mv">▶ MVを見る</button><button type="button" class="sub" id="hb-later">あとで見る</button></div><div class="h5">「聴く」から いつでも見れます</div></div>
+<div id="cdn" role="dialog" aria-label="デートまでのカウントダウン"><div class="c1">誕生日デートまで</div><div class="c2" id="cdn-n"></div><div class="c3">2026.12.19</div><div class="c5" id="cdn-x" hidden><span>きょうのスケジュールは</span><span>ぜんぶ おまかせください。</span><span class="sub">あした 12/20 に、ひとつ お知らせがあります。</span></div><div class="c4">タップでとじる</div></div>
 <script>
 (function(){
   // 12/19 までの日数を、ひらくたびに表示（12/14〜12/19のあいだだけ）
-  var START=new Date(2026,11,14), DAY=new Date(2026,11,19), m=/[?&]cd=(\d{1,2})/.exec(location.search), now=m?new Date(2026,11,+m[1]):new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var left=Math.round((DAY-today)/86400000); if(today<START||left<0) return;
+  var START=new Date(2026,11,14), DAY=new Date(2026,11,19), m=/[?&]cd=(\d{1,2})(a?)/.exec(location.search), now=m?new Date(2026,11,+m[1],m[2]?8:10):new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var left=Math.round((DAY-today)/86400000);
+  function show(x){ x.style.display="flex"; void x.offsetWidth; setTimeout(function(){ x.classList.add("on"); },40); }
+  function hide(x){ x.classList.remove("on"); setTimeout(function(){ x.style.display="none"; },480); }
+  // 12/20：Happy Birthday の画面からMVへ案内
+  if(left===-1){ var hb=document.getElementById("hb"); show(hb);
+    document.getElementById("hb-mv").addEventListener("click",function(){ hide(hb); var k=document.getElementById("tab-kiku"); if(k) k.click(); if(window.hbMV) window.hbMV(); });
+    document.getElementById("hb-later").addEventListener("click",function(){ hide(hb); }); return; }
+  if(today<START||left<0) return;
+  // 12/19 の朝9時からは、クイズのかわりに「ふたりで写真を撮ろう」
+  var photo=left===0&&now.getHours()>=9;
   var el=document.getElementById("cdn"), n=document.getElementById("cdn-n");
-  if(left===0){ n.className="c2 today"; n.textContent="きょう 🎂"; el.querySelector(".c1").textContent="誕生日デートは"; } else { n.innerHTML="<small>あと</small><b>"+left+"</b><small>日</small>"; }
+  if(left===0){ n.className="c2 today"; n.textContent="きょう 🎂"; el.querySelector(".c1").textContent="誕生日デートは"; document.getElementById("cdn-x").hidden=false; el.querySelector(".c4").textContent="タップですすむ"; } else { n.innerHTML="<small>あと</small><b>"+left+"</b><small>日</small>"; }
   el.style.display="flex"; void el.offsetWidth; setTimeout(function(){ el.classList.add("on"); },40);
   // クイズ：写真と日付（ここに足せば問題が増える）
   var QUIZ=[["quiz-01.jpg","8月22日"],["quiz-02.jpg","9月19日"],["quiz-03.jpg","9月22日"],["quiz-04.jpg","10月2日"],["quiz-05.jpg","10月3日"],["quiz-06.jpg","10月17日"],["quiz-07.jpg","11月7日"],["quiz-08.jpg","11月14日"],["quiz-09.jpg","11月21日"],["quiz-10.jpg","12月6日"],["quiz-11.jpg","12月13日"]];
   // おふざけ用：日付ではなく「覚えてる？」の3択（どれを選んでも通れる）
   var FUZAKE=["quiz-f1.jpg","quiz-f2.jpg","quiz-f3.jpg"];
   var qz=document.getElementById("qz"), qc=document.getElementById("qz-c"), qm=document.getElementById("qz-m");
-  (function(){ var ALL=QUIZ.map(function(q){return {img:q[0],ans:q[1]};}).concat(FUZAKE.map(function(f){return {img:f,fz:1};}));
+  if(photo){ var ph=document.getElementById("ph"), took=false; try{ took=!m&&localStorage.getItem("ph1219")==="1"; }catch(e){}
+    if(!took){ show(ph);
+      document.getElementById("ph-ok").addEventListener("click",function(){ try{ if(!m) localStorage.setItem("ph1219","1"); }catch(e){} document.getElementById("ph-m").textContent="ええ写真！きょうも楽しもう 🍌"; setTimeout(function(){ hide(ph); },1300); });
+      document.getElementById("ph-later").addEventListener("click",function(){ hide(ph); }); } }
+  else (function(){ var ALL=QUIZ.map(function(q){return {img:q[0],ans:q[1]};}).concat(FUZAKE.map(function(f){return {img:f,fz:1};}));
     var last=-1; try{ last=+localStorage.getItem("qzLast"); }catch(e){} var k; do{ k=Math.floor(Math.random()*ALL.length); }while(ALL.length>1&&k===last); try{ localStorage.setItem("qzLast",k); }catch(e){}
     var Q=ALL[k]; document.getElementById("qz-img").src=Q.img;
     function pass(b,msg){ b.className="ok"; qm.textContent=msg; Array.prototype.forEach.call(qc.children,function(x){ x.disabled=true; }); setTimeout(function(){ qz.classList.remove("on"); setTimeout(function(){ qz.style.display="none"; },480); },1200); }
@@ -1398,7 +1437,7 @@
       opts.forEach(function(d){ add(d,function(b){ if(d===ans) pass(b,"せいかい！さすが 🍌"); else { b.className="ng"; qm.textContent="ちがうで〜 もう1回！"; } }); }); }
     qz.style.display="flex"; void qz.offsetWidth; qz.classList.add("on"); })();
   var done=false; function close(){ if(done) return; done=true; el.classList.remove("on"); setTimeout(function(){ el.style.display="none"; },550); }
-  el.addEventListener("click",close); setTimeout(close,4200);
+  el.addEventListener("click",close); if(left!==0) setTimeout(close,4200);
 })();
 </script>
 </body>
