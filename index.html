@@ -524,7 +524,7 @@
         <div class="pl-in">
           <div class="v-now">
             <div class="pl-stage" id="pl-stage"><img class="pl-art" id="pl-art" alt=""><div class="pl-lyr" id="pl-lyr" aria-label="歌詞"></div></div>
-            <div class="pl-meta"><div class="tt"><div class="pl-title" id="pl-title">—</div><div class="pl-artist" id="pl-artist"></div><div class="pl-date" id="pl-date"></div><button type="button" class="mv-btn" id="pl-mv">▶ MVを見る</button></div>
+            <div class="pl-meta"><div class="tt"><div class="pl-title" id="pl-title">—</div><div class="pl-artist" id="pl-artist"></div><div class="pl-date" id="pl-date"></div><button type="button" class="mv-btn" id="pl-mv">▶︎ MVを見る</button></div>
               <button class="pl-round" id="pl-lyr-btn" aria-pressed="false" aria-label="歌詞をひらく"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.500 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7.500 9.500h9M7.500 13h5.500"/></svg></button>
               <button class="pl-round" id="pl-queue-btn" aria-label="曲のリストをひらく"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/></svg></button></div>
             <div class="pl-seek"><input type="range" id="pl-seek" min="0" max="1000" value="0" aria-label="再生位置"></div>
@@ -1173,7 +1173,7 @@
   /* ===================== きく ===================== */
   // 曲を増やすときはここに1行足すだけ（src=音源ファイル、cover=ジャケット画像）
   var TRACKS=[
-    {title:"ふたりの約束", artist:"マサヒロ", src:"kiku-yakusoku.mp3", cover:"kiku-yakusoku.jpg", date:"2026.12.14", mv:"mv-yakusoku.mp4", release:"2026-12-20"},
+    {title:"ふたりの約束", artist:"マサヒロ", src:"kiku-yakusoku.mp3", cover:"kiku-yakusoku.jpg", date:"2026.12.20", mv:"mv-yakusoku.mp4", release:"2026-12-20"},
     {title:"ちにみに", artist:"マサヒロ", src:"kiku-chinimini.mp3", cover:"kiku-chinimini.jpg", date:"2026.12.03",
      // 歌詞：[はじまりの秒, ことば, 1=前に行間]
      lyrics:[
@@ -1352,7 +1352,7 @@
   function plQueue(){
     var h="";
     TRACKS.forEach(function(t,i){
-      h+='<li><button class="q-row'+(i===plIdx?' cur':'')+'" data-q="'+i+'"><img src="'+esc(t.cover||"")+'" alt=""><span class="tt"><span class="t1" style="display:block">'+esc(t.title)+'</span><span class="t2" style="display:block">'+esc(t.artist||"")+'</span></span>'+(i===plIdx?'<span class="eq">'+(au.paused?'⏸':'♪ 再生中')+'</span>':'')+'</button>'+(t.mv?'<button type="button" class="mv-btn" data-mv="'+i+'" aria-label="'+esc(t.title)+'のMVを見る">▶ MV</button>':'')+'</li>';
+      h+='<li><button class="q-row'+(i===plIdx?' cur':'')+'" data-q="'+i+'"><img src="'+esc(t.cover||"")+'" alt=""><span class="tt"><span class="t1" style="display:block">'+esc(t.title)+'</span><span class="t2" style="display:block">'+esc(t.artist||"")+'</span></span>'+(i===plIdx?'<span class="eq">'+(au.paused?'⏸':'♪ 再生中')+'</span>':'')+'</button>'+(t.mv?'<button type="button" class="mv-btn" data-mv="'+i+'" aria-label="'+esc(t.title)+'のMVを見る">▶︎ MV</button>':'')+'</li>';
     });
     if(TRACKS.length<2) h+='<li class="q-empty">次の曲ができたら、ここに並びます。</li>';
     document.getElementById("q-list").innerHTML=h;
