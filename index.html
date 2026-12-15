@@ -369,9 +369,8 @@
   #hb .h3{font-family:"Kaisei Decol",serif;font-size:19px;font-weight:700;letter-spacing:.1em;margin-top:34px}
   #hb .h4{font-size:14.5px;line-height:2;letter-spacing:.06em;opacity:.9;margin-top:12px}
   #hb .h6{font-size:13px;letter-spacing:.18em;color:#F4D58A;margin-top:38px}
-  #hb .h7{font-family:"Kaisei Decol",serif;font-size:24px;font-weight:700;letter-spacing:.14em;margin-top:6px}
-  #hb #hb-mv{width:76px;height:76px;min-height:0;padding:0 0 0 4px;border-radius:50%;margin-top:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(244,213,138,.16)}
-  #hb .hc{margin-top:10px}
+  #hb #hb-mv{display:flex;align-items:center;justify-content:center;gap:6px}
+  #hb .hc{margin-top:14px}
   @media (prefers-reduced-motion: reduce){#ph,#hb,#hb .h1{transition:none}}
   /* ===== v2（12/20〜）：下メニューと「決めごと」 ===== */
   #bnav,#panel-kime,#kime-top{display:none}
@@ -1624,7 +1623,7 @@
 <div id="mvx" role="dialog" aria-label="ミュージックビデオ"><button type="button" class="x" id="mvx-x" aria-label="とじる">×</button><video id="mvx-v" controls playsinline preload="none"></video></div>
 <div id="qz" role="dialog" aria-label="いつの写真でしょうクイズ"><div class="q1">これは いつの写真でしょう？</div><div class="qp"><img id="qz-img" alt="クイズの写真"></div><div class="qc" id="qz-c"></div><div class="qm" id="qz-m" aria-live="polite"></div></div>
 <div id="ph" role="dialog" aria-label="ふたりで写真を撮ろう"><div class="p1">ふたりで 写真を撮ろう 📸</div><div class="p2">きょうの記念に、まず1枚。<br>ならんで、はい チーズ。</div><div class="pf"><i>📷</i><em>2026.12.19</em></div><div class="pc"><button type="button" id="ph-ok">撮った！</button><button type="button" class="sub" id="ph-later">あとで撮る</button></div><div class="pm" id="ph-m" aria-live="polite"></div></div>
-<div id="hb" role="dialog" aria-label="お誕生日おめでとう"><div class="h1">Happy Birthday</div><div class="h2">2026.12.20</div><div class="h3">お誕生日おめでとう 🎂</div><div class="h4">出会ってくれて ありがとう。</div><div class="h6">ふたりの 142日の歩み</div><div class="h7">ふたりの約束</div><button type="button" id="hb-mv" aria-label="ふたりの約束を再生"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button><div class="hc"><button type="button" class="sub" id="hb-later">あとで見る</button></div></div>
+<div id="hb" role="dialog" aria-label="お誕生日おめでとう"><div class="h1">Happy Birthday</div><div class="h2">2026.12.20</div><div class="h3">お誕生日おめでとう 🎂</div><div class="h4">出会ってくれて ありがとう。</div><div class="h6">ふたりの 142日の歩み</div><div class="hc"><button type="button" id="hb-mv"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>「ふたりの約束」を見る</button><button type="button" class="sub" id="hb-later">あとで見る</button></div></div>
 <div id="cdn" role="dialog" aria-label="デートまでのカウントダウン"><div class="c1">誕生日デートまで</div><div class="c2" id="cdn-n"></div><div class="c3">2026.12.19</div><div class="c5" id="cdn-x" hidden><span>きょうのスケジュールは</span><span>ぜんぶ おまかせください。</span><span class="sub">あした 12/20 に、ひとつ お知らせがあります。</span></div><div class="c4">タップでとじる</div></div>
 <script>
 (function(){
