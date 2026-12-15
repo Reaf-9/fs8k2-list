@@ -370,6 +370,74 @@
   #hb .h4{font-size:14.5px;line-height:2;letter-spacing:.06em;opacity:.9;margin-top:12px}
   #hb .h5{font-size:11.5px;letter-spacing:.1em;opacity:.5;margin-top:14px}
   @media (prefers-reduced-motion: reduce){#ph,#hb,#hb .h1{transition:none}}
+  /* ===== v2（12/20〜）：下メニューと「決めごと」 ===== */
+  #bnav,#panel-kime,#kime-top{display:none}
+  body.v2{padding-bottom:calc(176px + env(safe-area-inset-bottom))}
+  body.v2 .tabs,body.v2 .subnote{display:none}
+  body.v2 header{padding:30px 0 6px}
+  body.v2 #kime-top{display:block;margin-top:14px}
+  body.v2 #bnav{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:15;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1.5px solid var(--line)}
+  #bnav button{font-family:inherit;font-size:11.5px;font-weight:700;min-height:54px;border:none;border-radius:16px;background:none;color:var(--ink-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .2s,color .2s}
+  #bnav button[aria-current="page"]{background:var(--ink);color:#fff}
+  #bnav button:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+  body.v2 #add-fab{left:auto;right:18px;transform:none;bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;font-size:0;border-radius:50%}
+  body.v2 #add-fab::before{content:"＋";font-size:26px;line-height:56px}
+  body.v2 #toast{bottom:calc(156px + env(safe-area-inset-bottom))}
+  .k-h{font-family:"Kaisei Decol",serif;font-size:15px;font-weight:700;letter-spacing:.12em;color:#8A4F12}
+  .k-t{font-family:"Kaisei Decol",serif;font-size:18px;line-height:1.65;letter-spacing:.04em;white-space:pre-line;margin-top:6px}
+  .kcard{background:#FFF3D6;border:1.5px solid #EDD9AF;border-radius:20px;padding:16px 20px}
+  .kcard hr{border:none;height:1px;background:#EDD9AF;margin:14px 0}
+  .kcard .kw{display:inline-block;width:62px;text-align:center;font-size:11px;font-weight:700;padding:3px 0;border-radius:99px;background:#fff;color:#8A4F12;margin-top:12px}
+  .kcard .kp{font-size:15px;line-height:1.65;white-space:pre-line;margin-top:6px}
+  .kcard .klife{width:100%;min-height:44px;margin:-8px 0 -8px;padding:0;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+  .kcard .klife svg{color:#8A4F12;transition:transform .2s}
+  .kcard .klife[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .kprompt{background:#fff;border:1.5px solid #E8C37E;border-radius:20px;padding:20px 18px 18px;text-align:center;box-shadow:0 8px 22px rgba(212,132,43,.14)}
+  .kprompt .kd{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:#8A4F12}
+  .kprompt h2{font-family:"Kaisei Decol",serif;font-size:21px;letter-spacing:.06em;margin-top:6px}
+  .kprompt .ks{font-size:13px;color:var(--ink-soft);margin-top:8px}
+  .kprompt .kcd{margin-top:16px;padding:12px 0 10px;background:#FFF7E8;border-radius:14px}
+  .kprompt .kcd small{display:block;font-size:11.5px;letter-spacing:.12em;color:#8A6A2E}
+  .kprompt .kcd b{font-family:"Kaisei Decol",serif;font-size:34px;line-height:1.2;letter-spacing:.06em;color:#8A4F12;font-variant-numeric:tabular-nums}
+  .kprompt .kn{font-size:11.5px;color:var(--ink-soft);margin-top:10px}
+  .kbtn{font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.06em;width:100%;min-height:50px;border:none;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;margin-top:14px}
+  .kbtn:disabled{opacity:.6}
+  .k-title{text-align:center;font-family:"Kaisei Decol",serif;font-size:19px;letter-spacing:.05em;margin-top:22px}
+  .k-sub{text-align:center;font-size:12.5px;color:var(--ink-soft);margin:4px 0 20px}
+  .k-rh{display:flex;align-items:baseline;gap:8px;margin:30px 0 12px}
+  .k-rh h2{font-family:"Kaisei Decol",serif;font-size:17px;letter-spacing:.08em}
+  .k-rh span{font-size:12px;color:var(--ink-soft)}
+  .krules{display:flex;flex-direction:column;gap:10px}
+  .krule{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 8px 10px 16px}
+  .krule .kv{display:flex;align-items:center;gap:12px}
+  .krule .kno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--leaf-bg);color:#3F6B38;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .krule .ktx{flex:1;font-size:15px;font-weight:700;line-height:1.55}
+  .krule .ked{flex:none;width:44px;height:44px;border:none;background:none;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .krule input{font-family:inherit;font-size:16px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink)}
+  .krule .kb{display:flex;gap:8px;margin:8px 8px 4px 0}
+  .krule .kb button{font-family:inherit;font-size:14px;font-weight:700;min-height:44px;border-radius:999px;cursor:pointer}
+  .krule .kb .del{padding:0 16px;border:1.5px solid var(--line);background:#fff;color:#A33A3A}
+  .krule .kb .ok{flex:1;border:none;background:var(--ink);color:#fff}
+  .kadd{font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.04em;min-height:50px;border:1.5px dashed #9DB896;border-radius:18px;background:none;color:#3F6B38;cursor:pointer}
+  #kf{position:fixed;inset:0;z-index:30;display:none;background:var(--paper);overflow-y:auto;padding:18px 20px calc(28px + env(safe-area-inset-bottom))}
+  #kf .kfi{max-width:520px;margin:0 auto}
+  #kf .kft{display:flex;align-items:center;justify-content:space-between}
+  #kf .kft button{font-family:inherit;font-size:14px;min-height:44px;padding:0 6px;border:none;background:none;color:var(--ink-soft);cursor:pointer}
+  #kf .kft p{font-size:12.5px;color:#8A6A2E}
+  #kf .kft b{font-family:"Kaisei Decol",serif;font-size:17px;color:#8A4F12;font-variant-numeric:tabular-nums}
+  #kf h2{text-align:center;font-family:"Kaisei Decol",serif;font-size:22px;letter-spacing:.06em;margin-top:10px}
+  #kf .kfs{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+  #kf label,#kf .kfl{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;margin:18px 0 6px}
+  #kf label.s{font-size:12px;color:var(--ink-soft);margin:10px 0 4px}
+  #kf textarea{font-family:inherit;font-size:16px;line-height:1.7;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);resize:none}
+  #kf textarea:focus,.krule input:focus{outline:2px solid var(--spark)}
+  #kf .kfn{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:10px}
+  #kc{position:fixed;inset:0;z-index:31;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(36,38,58,.55)}
+  #kc .kci{width:100%;max-width:380px;background:var(--paper);border-radius:22px;padding:24px 20px 18px;text-align:center}
+  #kc h3{font-family:"Kaisei Decol",serif;font-size:19px;letter-spacing:.06em}
+  #kc p{font-size:13.5px;color:var(--ink-soft);margin-top:10px}
+  #kc .kbtn{background:#8A4F12;margin-top:18px}
+  #kc .kback{font-family:inherit;font-size:14px;width:100%;min-height:44px;border:none;background:none;color:var(--ink-soft);cursor:pointer;margin-top:6px}
   /* いつの写真でしょうクイズ（カウントダウンのあとに表示。正解するとアプリが使える） */
   #qz{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;flex-direction:column;background:#24263A;color:#FBF6EE;text-align:center;padding:18px 20px calc(18px + env(safe-area-inset-bottom));opacity:0;transition:opacity .45s;overflow-y:auto}
   #qz.on{opacity:1}
@@ -409,6 +477,7 @@
 
     <div id="app" style="display:none">
      <div id="panel-list">
+      <div id="kime-top"></div>
       <div class="senko" aria-hidden="true"><div class="wire"></div><div class="tama"></div></div>
       <p class="progress-label">やりたいこと <b id="pct">0</b>% 達成</p>
       <p class="progress-sub" id="count"></p>
@@ -442,6 +511,11 @@
       <p class="empty" id="diary-empty" style="display:none">まだ白紙のノートです。<br>下の「日記を書く」から最初の1ページをどうぞ。</p>
      </div>
 
+     <div id="panel-kime">
+      <p class="k-title">ふたりの決めごと</p>
+      <p class="k-sub">ふたりで決めたことを、ここにまとめます。</p>
+      <div id="kime-body"></div>
+     </div>
      <div id="panel-kiku" style="display:none">
       <div id="player" class="paused">
         <div class="pl-bg" id="pl-bg"></div><div class="pl-shade"></div>
@@ -563,6 +637,35 @@
     </div>
   </div>
   <div id="lightbox" role="dialog" aria-label="写真"><img id="lb-img" alt=""></div>
+  <nav id="bnav" aria-label="メニュー">
+    <button type="button" data-nav="list"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>リスト</button>
+    <button type="button" data-nav="diary"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-1.6-4.6-2-8-2v13c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V5c-3.4 0-6 .4-8 2z"/><path d="M12 7v13"/></svg>日記</button>
+    <button type="button" data-nav="play"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>アプリ</button>
+    <button type="button" data-nav="kiku"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="2"/></svg>聴く</button>
+    <button type="button" data-nav="kime"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg>決めごと</button>
+  </nav>
+  <div id="kf" role="dialog" aria-modal="true" aria-label="こんな1年にしたい"><div class="kfi">
+    <div class="kft"><button type="button" data-k="close">とじる</button><p id="kf-left"></p></div>
+    <h2>こんな1年にしたい</h2>
+    <p class="kfs">ふたりで話して決める</p>
+    <label for="kf-y">こんな1年にしたい</label>
+    <textarea id="kf-y" rows="3" placeholder="ふたりで、どんな1年にしたい？"></textarea>
+    <p class="kfl">この1年、それぞれ がんばること</p>
+    <label class="s" for="kf-m">マサヒロ</label>
+    <textarea id="kf-m" rows="2" placeholder="マサヒロが がんばること"></textarea>
+    <label class="s" for="kf-s">静音</label>
+    <textarea id="kf-s" rows="2" placeholder="静音が がんばること"></textarea>
+    <label for="kf-l">理想のふたり</label>
+    <textarea id="kf-l" rows="3" placeholder="ずっと先、ふたりでどうありたい？"></textarea>
+    <button type="button" class="kbtn" data-k="ask">この内容で決める</button>
+    <p class="kfn">決めるまでは、何回でも書きなおせます</p>
+  </div></div>
+  <div id="kc" role="dialog" aria-modal="true" aria-label="確認"><div class="kci">
+    <h3>これで決めますか？</h3>
+    <p>決めたら、もう書きかえられません。<br>ふたりとも、これで大丈夫？</p>
+    <button type="button" class="kbtn" data-k="lock">ふたりで決めた</button>
+    <button type="button" class="kback" data-k="back">もう少し考える</button>
+  </div></div>
   <div id="toast" aria-live="polite"></div>
 
 <script>
@@ -1311,12 +1414,14 @@
     document.getElementById("panel-kiku").style.display=t==="kiku"?"block":"none";
     document.getElementById("panel-list").style.display=t==="list"?"block":"none";
     document.getElementById("panel-diary").style.display=t==="diary"?"block":"none";
+    document.getElementById("panel-kime").style.display=t==="kime"?"block":"none";
+    document.querySelectorAll("#bnav button").forEach(function(b){ if(b.dataset.nav===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
     var fab=document.getElementById("add-fab");
     fab.textContent= t==="diary" ? "日記を書く" : "やりたいことを追加";
     document.querySelector("header h1").style.display = t==="kiku" ? "none" : "";
     document.querySelector("header .subnote").style.display = t==="kiku" ? "none" : "";
     fab.classList.toggle("diary", t==="diary");
-    fab.style.display = (t==="play"||t==="kiku") ? "none" : "block";
+    fab.style.display = (t==="play"||t==="kiku"||t==="kime") ? "none" : "block";
     lsSet("fs8k2-tab",t);
     if(t==="diary" && !diaryLoaded) loadDiary();
   }
@@ -1386,7 +1491,127 @@
       msgEl.textContent="うまく残せませんでした。書いた内容は消えていないので、もう一度どうぞ。"; msgEl.classList.add("show"); });
   });
 
-  var startTab = location.hash==="#diary" ? "diary" : location.hash==="#play" ? "play" : location.hash==="#kiku" ? "kiku" : (lsGet("fs8k2-tab")||"list");
+  /* ===== v2（12/20〜）：下メニューと「決めごと」 =====
+     保存先は「コメント」シート。日記ID欄が KIME-GOAL（1年の内容）／KIME-RULE（ルール）の行を使う */
+  var KPREV=/[?&](preview=1220|cd=20)/.test(location.search);   // 確認用URLでは保存しない
+  var V2=KPREV || new Date()>=new Date(2026,11,20);
+  var kGoal=null, kRules=[], kEdit=null, kArm=null, kLifeOpen=false, kBusy=false;
+  var KEND=new Date(2026,11,21).getTime(), kT0=Date.now();
+  var CHEV='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  var PEN='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+  function kLeft(){ var now=KPREV ? new Date(2026,11,20,10).getTime()+(Date.now()-kT0) : Date.now(), s=Math.floor((KEND-now)/1000); if(s<=0) return "";
+    var p=function(x){return (x<10?"0":"")+x;}; return Math.floor(s/3600)+":"+p(Math.floor(s/60)%60)+":"+p(s%60); }
+  function kPost(b){
+    if(KPREV) return Promise.resolve({ok:true,comment:{did:b.did,text:b.text,id:"pv"+Date.now()+Math.random()}});
+    b.token=TOKEN;
+    return fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)})
+      .then(function(r){return r.json();}).then(function(j){ if(!j.ok) throw new Error(j.error||"error"); return j; });
+  }
+  function kParse(s){ try{ var o=JSON.parse(s); return o&&typeof o==="object"?o:null; }catch(e){ return null; } }
+  function kLoad(){
+    fetch(COMMENT_CSV+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+    .then(function(t){
+      var rows=parseCSV(t), hr=-1;
+      for(var i=0;i<rows.length;i++){ if(rows[i].indexOf("日記ID")>-1 && rows[i].indexOf("コメント")>-1){hr=i;break;} }
+      if(hr<0) return;
+      var H=rows[hr], cD=H.indexOf("日記ID"), cT=H.indexOf("コメント"), cI=H.indexOf("ID"), g=null, rs=[];
+      for(var r=hr+1;r<rows.length;r++){
+        var did=(rows[r][cD]||"").trim(), o=kParse(rows[r][cT]||""); if(!o) continue;
+        if(did==="KIME-GOAL" && !g) g=o;                       // 最初に決めた1件だけを使う
+        if(did==="KIME-RULE" && o.t) rs.push({id:(rows[r][cI]||"").trim(),o:+o.o||0,t:String(o.t)});
+      }
+      if(g && !kGoal) kGoal=g;
+      if(!KPREV || !kRules.length) kRules=rs.sort(function(a,b){return a.o-b.o;});
+      kRender();
+    }).catch(function(){});
+  }
+  function kPrompt(){
+    var l=kLeft();
+    return '<div class="kprompt">'+(l?'<p class="kd">12月20日に ふたりで書くページ</p>':'')+'<h2>こんな1年にしたい</h2>'+
+      '<p class="ks">どんな1年にしたいか、それぞれがんばること、<br>理想のふたり。ふたりで話して、ここに書きます。</p>'+
+      (l?'<div class="kcd"><small>しめきりまで</small><b class="k-left">'+l+'</b></div>':'')+
+      '<button type="button" class="kbtn" data-k="open">ふたりで書く</button><p class="kn">決めたあとは、書きかえられません</p></div>';
+  }
+  function kRender(){
+    var top=document.getElementById("kime-top"), body=document.getElementById("kime-body"); if(!top||!body) return;
+    var g=kGoal, h;
+    top.innerHTML = g ? '<div class="kcard"><p class="k-h">こんな1年にしたい</p><p class="k-t">'+esc(g.y||"")+'</p></div>' : kPrompt();
+    if(g){
+      h='<div class="kcard"><p class="k-h">こんな1年にしたい</p><p class="k-t">'+esc(g.y||"")+'</p><hr><p class="k-h">この1年 がんばること</p>'+
+        '<span class="kw">マサヒロ</span><p class="kp">'+esc(g.m||"")+'</p><span class="kw">静音</span><p class="kp">'+esc(g.s||"")+'</p><hr>'+
+        '<button type="button" class="klife" data-k="life" aria-expanded="'+(kLifeOpen?"true":"false")+'"><span class="k-h">理想のふたり</span>'+CHEV+'</button>'+
+        (kLifeOpen?'<p class="k-t" style="margin-top:10px">'+esc(g.l||"")+'</p>':'')+'</div>';
+    } else h=kPrompt();
+    h+='<div class="k-rh"><h2>ふたりのルール</h2><span>'+kRules.length+'こ</span></div><div class="krules">';
+    function editor(i,val){ return '<div class="krule"><input type="text" id="k-inp" aria-label="ルールの内容" maxlength="80" value="'+esc(val)+'"><div class="kb">'+
+      (i==="new"?'<button type="button" class="del" data-k="rcancel">やめる</button>':'<button type="button" class="del" data-k="rdel" data-i="'+i+'">'+(kArm===i?'ほんとに消す？':'消す')+'</button>')+
+      '<button type="button" class="ok" data-k="rdone">これでOK</button></div></div>'; }
+    kRules.forEach(function(r,i){
+      h+= kEdit===i ? editor(i,r.t) : '<div class="krule"><div class="kv"><span class="kno">'+(i+1)+'</span><span class="ktx">'+esc(r.t)+'</span>'+
+        '<button type="button" class="ked" data-k="redit" data-i="'+i+'" aria-label="このルールをなおす">'+PEN+'</button></div></div>';
+    });
+    if(kEdit==="new") h+=editor("new","");
+    else h+='<button type="button" class="kadd" data-k="radd">＋ ルールを足す</button>';
+    body.innerHTML=h+'</div>';
+    var inp=document.getElementById("k-inp"); if(inp && kArm===null) inp.focus();
+  }
+  var KF=["y","m","s","l"];
+  function kDraft(save){ var d={}; if(save){ KF.forEach(function(k){ d[k]=document.getElementById("kf-"+k).value; }); lsSet("fs8k2-kdraft",JSON.stringify(d)); }
+    else { d=kParse(lsGet("fs8k2-kdraft")||"")||{}; KF.forEach(function(k){ document.getElementById("kf-"+k).value=d[k]||""; }); } }
+  function kTick(){ var l=kLeft(); document.querySelectorAll(".k-left").forEach(function(x){ x.textContent=l; });
+    var f=document.getElementById("kf-left"); if(f) f.innerHTML= l ? 'のこり <b>'+l+'</b>' : ''; }
+  function kShow(id,on){ document.getElementById(id).style.display = on ? (id==="kc"?"flex":"block") : "none"; }
+  function kAct(el){
+    var a=el.dataset.k, i=el.dataset.i==null?null:+el.dataset.i;
+    if(a==="open"){ if(kGoal) return; kDraft(false); kShow("kf",true); kTick(); document.getElementById("kf").scrollTop=0; return; }
+    if(a==="close"){ kDraft(true); kShow("kf",false); return; }
+    if(a==="ask"){ kDraft(true); for(var n=0;n<KF.length;n++){ var x=document.getElementById("kf-"+KF[n]); if(!x.value.trim()){ toast("4つとも書いてから決めよう"); x.focus(); return; } } kShow("kc",true); return; }
+    if(a==="back"){ kShow("kc",false); return; }
+    if(a==="lock"){
+      var g={}; KF.forEach(function(k){ g[k]=document.getElementById("kf-"+k).value.trim(); });
+      el.disabled=true; el.textContent="決めています…";
+      kPost({action:"comment_add",did:"KIME-GOAL",person:"ふたり",text:JSON.stringify(g)})
+      .then(function(){ kGoal=g; kShow("kc",false); kShow("kf",false); el.disabled=false; el.textContent="ふたりで決めた"; kRender(); setTab("kime"); window.scrollTo(0,0);
+        toast(KPREV?"確認用なので保存していません":"ふたりで決めました"); })
+      .catch(function(){ el.disabled=false; el.textContent="ふたりで決めた"; toast("保存できませんでした。もう一度どうぞ"); });
+      return;
+    }
+    if(a==="life"){ kLifeOpen=!kLifeOpen; kRender(); return; }
+    if(kBusy) return;
+    if(a==="radd"){ kEdit="new"; kArm=null; kRender(); return; }
+    if(a==="redit"){ kEdit=i; kArm=null; kRender(); return; }
+    if(a==="rcancel"){ kEdit=null; kRender(); return; }
+    if(a==="rdel"){
+      if(kArm!==i){ kArm=i; kRender(); return; }
+      var d=kRules[i]; kBusy=true; el.disabled=true; el.textContent="消しています…";
+      kPost({action:"comment_delete",id:d.id})
+      .then(function(){ kRules.splice(i,1); }).catch(function(){ toast("消せませんでした。もう一度どうぞ"); })
+      .then(function(){ kBusy=false; kEdit=null; kArm=null; kRender(); });
+      return;
+    }
+    if(a==="rdone"){
+      var t=(document.getElementById("k-inp").value||"").trim(), old=kEdit==="new"?null:kRules[kEdit];
+      if(!t || (old&&old.t===t)){ kEdit=null; kArm=null; kRender(); return; }
+      var o=old?old.o:Date.now(); kBusy=true; el.disabled=true; el.textContent="…";
+      kPost({action:"comment_add",did:"KIME-RULE",person:"ふたり",text:JSON.stringify({o:o,t:t})})
+      .then(function(j){
+        var nr={id:j.comment.id,o:o,t:t};
+        if(old){ kRules[kRules.indexOf(old)]=nr; return kPost({action:"comment_delete",id:old.id}).catch(function(){}); }
+        kRules.push(nr);
+      }).catch(function(){ toast("保存できませんでした。もう一度どうぞ"); })
+      .then(function(){ kBusy=false; kEdit=null; kArm=null; kRender(); });
+      return;
+    }
+  }
+  if(V2){
+    document.body.classList.add("v2");
+    document.addEventListener("click",function(e){ var el=e.target.closest&&e.target.closest("[data-k]"); if(el) kAct(el); });
+    document.querySelectorAll("#bnav button").forEach(function(b){ b.addEventListener("click",function(){ setTab(b.dataset.nav); window.scrollTo(0,0); }); });
+    document.getElementById("kf").addEventListener("input",function(){ kDraft(true); });
+    setInterval(kTick,1000); kRender(); kLoad();
+  }
+
+  var startTab = location.hash==="#diary" ? "diary" : location.hash==="#play" ? "play" : location.hash==="#kiku" ? "kiku" : (lsGet("fs8k2-tab")||"list"); if(startTab==="kime" && !V2) startTab="list";
 
   function showError(){document.getElementById("loading").style.display="none";document.getElementById("error").style.display="block";}
   fetch(CSV_URL+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
