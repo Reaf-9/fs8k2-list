@@ -348,7 +348,15 @@
   #cdn .c4{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font-size:11.5px;letter-spacing:.14em;opacity:.45}
   #cdn .c5{margin-top:30px;font-size:15px;line-height:2.1;letter-spacing:.08em;opacity:.92}
   #cdn .c5 span{display:block}
-  #cdn .c5 .sub{margin-top:14px;padding-top:14px;border-top:1px solid rgba(251,246,238,.22);font-size:13.5px;color:#F4D58A}
+  #cdn .c5 .sec{margin:22px auto 0;width:min(80vw,310px);padding:16px 14px 14px;border:1.5px dashed rgba(244,213,138,.7);border-radius:18px;background:rgba(244,213,138,.07);line-height:1.6}
+  #cdn .c5 .sec span{display:block}
+  #cdn .sec .sk{font-size:11.5px;font-weight:700;letter-spacing:.3em;color:#F4D58A}
+  #cdn .sec .sd{display:block;font-family:"Kaisei Decol",serif;font-size:21px;letter-spacing:.08em;color:#FBF6EE;margin-top:6px}
+  #cdn .sec .sq{font-family:"Kaisei Decol",serif;font-size:30px;font-weight:700;letter-spacing:.1em;color:#F4D58A;margin-top:4px;filter:blur(1.2px)}
+  #cdn .sec .sl{font-size:12.5px;letter-spacing:.1em;opacity:.8;margin-top:2px}
+  #cdn .sec .sl i{font-style:normal;font-size:17px;font-weight:700;color:#F4D58A;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  #cdn .sec .sn{font-size:12.5px;line-height:1.8;opacity:.85;margin-top:10px}
+  #cdn .c5{margin-top:22px}
   @media (prefers-reduced-motion: reduce){#cdn,#cdn .c2 b{transition:none}}
   #ph,#hb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#24263A;color:#FBF6EE;text-align:center;padding:18px 20px calc(18px + env(safe-area-inset-bottom));opacity:0;transition:opacity .45s}
   #ph{z-index:9998} #hb{z-index:9999}
@@ -362,6 +370,11 @@
   #ph button,#hb button{font:inherit;font-size:17px;font-weight:700;color:#24263A;background:#F4D58A;border:none;border-radius:999px;padding:13px 10px;min-height:48px;cursor:pointer;transition:transform .15s}
   #ph button:active,#hb button:active{transform:scale(.97)}
   #ph button.sub,#hb button.sub{background:transparent;color:#FBF6EE;font-size:14px;font-weight:500;opacity:.7;min-height:44px;padding:8px}
+  #ph .pf{display:block;cursor:pointer}
+  #ph .pf i{flex-direction:column;gap:6px;overflow:hidden}
+  #ph .pf i small{font-size:11px;letter-spacing:.06em;color:#6A6D85}
+  #ph .pf i.has{border:none} #ph .pf i img{width:100%;height:100%;object-fit:cover;display:block}
+  #ph .pbtn{font-size:17px;font-weight:700;color:#24263A;background:#F4D58A;border-radius:999px;padding:13px 10px;min-height:48px;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center}
   #ph .pm{min-height:22px;margin-top:8px;font-size:14.5px;color:#F4D58A}
   #hb .h1{font-family:"Great Vibes","Kaisei Decol",cursive;font-size:clamp(54px,17vw,84px);line-height:1.15;color:#F4D58A;transform:translateY(12px);opacity:0;transition:transform 1s ease,opacity 1s ease}
   #hb.on .h1{transform:none;opacity:1}
@@ -1726,9 +1739,9 @@
 </script>
 <div id="mvx" role="dialog" aria-label="ミュージックビデオ"><button type="button" class="x" id="mvx-x" aria-label="とじる">×</button><video id="mvx-v" controls playsinline preload="none"></video></div>
 <div id="qz" role="dialog" aria-label="いつの写真でしょうクイズ"><div class="q1">これは いつの写真でしょう？</div><div class="qp"><img id="qz-img" alt="クイズの写真"></div><div class="qc" id="qz-c"></div><div class="qm" id="qz-m" aria-live="polite"></div></div>
-<div id="ph" role="dialog" aria-label="ふたりで写真を撮ろう"><div class="p1">ふたりで 写真を撮ろう 📸</div><div class="p2">きょうの記念に、まず1枚。<br>ならんで、はい チーズ。</div><div class="pf"><i>📷</i><em>2026.12.19</em></div><div class="pc"><button type="button" id="ph-ok">撮った！</button><button type="button" class="sub" id="ph-later">あとで撮る</button></div><div class="pm" id="ph-m" aria-live="polite"></div></div>
+<div id="ph" role="dialog" aria-label="ふたりで写真を撮ろう"><div class="p1">ふたりで 写真を撮ろう 📸</div><div class="p2">きょうの記念に、まず1枚。<br>ならんで、はい チーズ。</div><label class="pf" for="ph-cam"><i id="ph-fr"><span>📷</span><small>タップで カメラがひらきます</small></i><em>2026.12.19</em></label><input type="file" id="ph-cam" accept="image/*" capture="user" hidden><div class="pc"><label class="pbtn" for="ph-cam" id="ph-shoot">カメラをひらく</label><button type="button" id="ph-ok" hidden>この写真でOK！</button><button type="button" class="sub" id="ph-later">あとで撮る</button></div><div class="pm" id="ph-m" aria-live="polite"></div></div>
 <div id="hb" role="dialog" aria-label="お誕生日おめでとう"><div class="h1">Happy Birthday</div><div class="h2">2026.12.20</div><div class="h3">お誕生日おめでとう 🎂</div><div class="h4">出会ってくれて ありがとう。</div><div class="h6">ふたりの 142日の歩み</div><div class="hc"><button type="button" id="hb-mv"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>「ふたりの約束」を見る</button><button type="button" class="sub" id="hb-later">あとで見る</button></div></div>
-<div id="cdn" role="dialog" aria-label="デートまでのカウントダウン"><div class="c1">誕生日デートまで</div><div class="c2" id="cdn-n"></div><div class="c3">2026.12.19</div><div class="c5" id="cdn-x" hidden><span>きょうのスケジュールは</span><span>ぜんぶ おまかせください。</span><span class="sub">あした 12/20 に、ひとつ お知らせがあります。</span></div><div class="c4">タップでとじる</div></div>
+<div id="cdn" role="dialog" aria-label="デートまでのカウントダウン"><div class="c1">誕生日デートまで</div><div class="c2" id="cdn-n"></div><div class="c3">2026.12.19</div><div class="c5" id="cdn-x" hidden><span>きょうのスケジュールは</span><span>ぜんぶ おまかせください。</span><span class="sec"><span class="sk">🔒 SECRET</span><b class="sd">12.20　0:00 公開</b><span class="sq">？ ？ ？</span><span class="sl">公開まで <i id="sec-left"></i></span><span class="sn">あたらしいものが、ひとつ ここに増えます。<br>たのしみに 1日すごしてね。</span></span></div><div class="c4">タップでとじる</div></div>
 <script>
 (function(){
   // 12/19 までの日数を、ひらくたびに表示（12/14〜12/19のあいだだけ）
@@ -1744,7 +1757,7 @@
   // 12/19 の朝9時からは、クイズのかわりに「ふたりで写真を撮ろう」
   var photo=left===0&&now.getHours()>=9;
   var el=document.getElementById("cdn"), n=document.getElementById("cdn-n");
-  if(left===0){ n.className="c2 today"; n.textContent="きょう 🎂"; el.querySelector(".c1").textContent="誕生日デートは"; document.getElementById("cdn-x").hidden=false; el.querySelector(".c4").textContent="タップですすむ"; } else { n.innerHTML="<small>あと</small><b>"+left+"</b><small>日</small>"; }
+  if(left===0){ n.className="c2 today"; n.textContent="きょう 🎂"; el.querySelector(".c1").textContent="誕生日デートは"; document.getElementById("cdn-x").hidden=false; el.querySelector(".c4").textContent="タップですすむ"; (function(){ var t0=Date.now(), R=new Date(2026,11,20).getTime(), o=document.getElementById("sec-left"), p=function(x){return (x<10?"0":"")+x;}; function tk(){ var s=Math.max(0,Math.floor((R-(now.getTime()+(m?Date.now()-t0:0)))/1000)); if(!m) s=Math.max(0,Math.floor((R-Date.now())/1000)); o.textContent=Math.floor(s/3600)+":"+p(Math.floor(s/60)%60)+":"+p(s%60); } tk(); setInterval(tk,1000); })(); } else { n.innerHTML="<small>あと</small><b>"+left+"</b><small>日</small>"; }
   el.style.display="flex"; void el.offsetWidth; setTimeout(function(){ el.classList.add("on"); },40);
   // クイズ：写真と日付（ここに足せば問題が増える）
   var QUIZ=[["quiz-01.jpg","8月22日"],["quiz-02.jpg","9月19日"],["quiz-03.jpg","9月22日"],["quiz-04.jpg","10月2日"],["quiz-05.jpg","10月3日"],["quiz-06.jpg","10月17日"],["quiz-07.jpg","11月7日"],["quiz-08.jpg","11月14日"],["quiz-09.jpg","11月21日"],["quiz-10.jpg","12月6日"],["quiz-11.jpg","12月13日"]];
@@ -1754,7 +1767,10 @@
   if(photo){ var ph=document.getElementById("ph"), took=false; try{ took=!m&&localStorage.getItem("ph1219")==="1"; }catch(e){}
     if(!took){ show(ph);
       document.getElementById("ph-ok").addEventListener("click",function(){ try{ if(!m) localStorage.setItem("ph1219","1"); }catch(e){} document.getElementById("ph-m").textContent="ええ写真！きょうも楽しもう 🍌"; setTimeout(function(){ hide(ph); },1300); });
-      document.getElementById("ph-later").addEventListener("click",function(){ hide(ph); }); } }
+      document.getElementById("ph-later").addEventListener("click",function(){ hide(ph); });
+      document.getElementById("ph-cam").addEventListener("change",function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var fr=document.getElementById("ph-fr"), im=new Image(); im.alt="きょうの1枚"; im.src=URL.createObjectURL(f); fr.textContent=""; fr.appendChild(im); fr.className="has";
+        document.getElementById("ph-shoot").textContent="撮りなおす"; document.getElementById("ph-shoot").style.cssText="background:transparent;color:#FBF6EE;font-size:14px;font-weight:500;opacity:.8;min-height:44px;padding:8px";
+        var ok=document.getElementById("ph-ok"); ok.hidden=false; ok.parentNode.insertBefore(ok,ok.parentNode.firstChild); document.getElementById("ph-later").hidden=true; document.querySelector("#ph .p2").innerHTML="いい1枚。<br>写真を長押しすると 保存できます。"; }); } }
   else (function(){ var ALL=QUIZ.map(function(q){return {img:q[0],ans:q[1]};}).concat(FUZAKE.map(function(f){return {img:f,fz:1};}));
     var last=-1; try{ last=+localStorage.getItem("qzLast"); }catch(e){} var k; do{ k=Math.floor(Math.random()*ALL.length); }while(ALL.length>1&&k===last); try{ localStorage.setItem("qzLast",k); }catch(e){}
     var Q=ALL[k]; document.getElementById("qz-img").src=Q.img;
